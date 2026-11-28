@@ -1,9 +1,12 @@
 package in.pgease.owner;
 
 import android.annotation.SuppressLint;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
 import android.content.Intent;
 import android.graphics.Color;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Message;
 import android.os.SystemClock;
 import android.view.View;
@@ -145,8 +148,10 @@ public final class OwnerShell {
         }
 
         wrapPullToRefresh();
+        ensureNotificationChannels();
         webView.addJavascriptInterface(new PullBridge(), "PGEaseShell");
         webView.addJavascriptInterface(new DownloadBridge(), "PGEaseDownloads");
+        webView.addJavascriptInterface(new NotificationBridge(), "PGEaseNotifications");
 
         chrome = new ShellWebChromeClient(activity.getBridge(), this);
         activity.getBridge().setWebViewClient(new ShellWebViewClient(activity.getBridge(), this));
@@ -564,6 +569,46 @@ public final class OwnerShell {
         @JavascriptInterface
         public void failed() {
             downloads.failed();
+        }
+    }
+
+    private void ensureNotificationChannels() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+            return;
+        }
+        NotificationManager manager = activity.getSystemService(NotificationManager.class);
+        if (manager == null) {
+            return;
+        }
+        String[][] channels = {
+            {"owner_general", "General Updates", "Account, subscription, and general notifications"},
+            {"owner_payments", "Rent & Payments", "Rent receipts, payment approvals, and pending verifications"},
+            {"owner_tenants", "Tenants & Rooms", "Tenant check-ins, room changes, and profile updates"},
+            {"owner_complaints", "Complaints", "New tenant complaints and status updates"},
+            {"owner_notice", "Notice Period", "Move-out and notice period updates"},
+            {"owner_requests", "Guest & Night-Out Requests", "Pending visitor and night-out approval requests"},
+            {"owner_kyc", "KYC & Credits", "Tenant KYC completions and credit balance alerts"},
+            {"owner_agreements", "Rental Agreements", "Rental agreement creation and signing alerts"},
+            {"general", "General", "General PG Ease alerts"}
+        };
+        for (String[] def : channels) {
+            NotificationChannel channel = new NotificationChannel(
+                def[0],
+                def[1],
+                NotificationManager.IMPORTANCE_HIGH
+            );
+            channel.setDescription(def[2]);
+            channel.enableVibration(true);
+            manager.createNotificationChannel(channel);
+        }
+    }
+
+    public final class NotificationBridge {
+
+        @JavascriptInterface
+        public boolean isPushConfigured() {
+            int resId = activity.getResources().getIdentifier("google_app_id", "string", activity.getPackageName());
+            return resId != 0;
         }
     }
 }
