@@ -4,6 +4,7 @@
   "webDir": "dist",
   "appendUserAgent": "PGEaseApp",
   "server": {
+    "url": "https://app.pgease.com?app=1",
     "androidScheme": "https",
     "iosScheme": "https",
     "hostname": "app.pgease.com",
