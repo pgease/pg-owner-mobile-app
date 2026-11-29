@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "309635159908",
+    "project_id": "pgease-web",
+    "storage_bucket": "pgease-web.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:309635159908:android:da75d99bc4dc0e50908c71",
+        "android_client_info": {
+          "package_name": "com.pgease.owner"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAGq19NQO530TvMw1E-4qpiEZyHZ1RGSwo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:309635159908:android:167f552708f282bf908c71",
+        "android_client_info": {
+          "package_name": "in.pgease.owner"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAGq19NQO530TvMw1E-4qpiEZyHZ1RGSwo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
