@@ -51,7 +51,8 @@
       "insetsHandling": "disable"
     },
     "Keyboard": {
-      "resize": "body",
+      "resize": "native",
+      "resizeOnFullScreen": true,
       "style": "LIGHT"
     },
     "PushNotifications": {
