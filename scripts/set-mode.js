@@ -8,8 +8,9 @@ const __dirname = path.dirname(__filename);
 const configPath = path.resolve(__dirname, '../capacitor.config.json');
 
 const args = process.argv.slice(2);
-const mode = args[0]; // 'live' or 'local'
-const liveUrl = args[1];
+const envUrl = process.env.CAP_SERVER_URL;
+const mode = args[0] || (envUrl !== undefined ? (envUrl ? 'live' : 'local') : undefined); // 'live' or 'local'
+const liveUrl = args[1] || envUrl;
 
 if (!fs.existsSync(configPath)) {
   console.error('❌ capacitor.config.json not found!');
