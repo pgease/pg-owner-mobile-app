@@ -20,7 +20,7 @@ if (!fs.existsSync(configPath)) {
 const config = JSON.parse(fs.readFileSync(configPath, 'utf-8'));
 
 if (mode === 'live') {
-  const targetUrl = liveUrl || 'https://app.pgease.com';
+  const targetUrl = liveUrl || 'https://app.pgease.com?app=1';
   config.server = config.server || {};
   config.server.url = targetUrl;
   config.server.cleartext = true;
