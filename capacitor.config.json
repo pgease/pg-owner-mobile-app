@@ -29,8 +29,7 @@
       "*.arcot.com",
       "*.wibmo.com",
       "ebz-static.s3.ap-south-1.amazonaws.com"
-    ],
-    "url": "https://app.pgease.com?app=1"
+    ]
   },
   "plugins": {
     "SplashScreen": {
